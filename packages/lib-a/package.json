@@ -5,6 +5,9 @@
     "targets": {
       "build": {
         "command": "sleep 2 && exit 1"
+      },
+      "test": {
+        "command": "sleep 3 && exit 1"
       }
     }
   }
