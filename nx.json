@@ -1,24 +1,46 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
-  "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
-    "production": ["default"],
-    "sharedGlobals": []
-  },
-  "plugins": [
-    {
-      "plugin": "@nx/js/typescript",
-      "options": {
-        "typecheck": {
-          "targetName": "typecheck"
-        },
-        "build": {
-          "targetName": "build",
-          "configName": "tsconfig.lib.json",
-          "buildDepsName": "build-deps",
-          "watchDepsName": "watch-deps"
-        }
-      }
+  "targetDefaults": {
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^public"]
+    },
+    "test": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["vitest", "^public"],
+      "outputs": ["{projectRoot}/**/*.snap"]
     }
-  ]
+  },
+  "pluginsConfig": {
+    "@nx/js": {
+      "analyzeSourceFiles": false
+    }
+  },
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*"],
+    "public": [
+      "default",
+      "!{projectRoot}/*eslint*",
+      "!{projectRoot}/.prettier*",
+      "!{projectRoot}/.vscode/**/*",
+      "!{projectRoot}/**/__tests__/**/*",
+      "!{projectRoot}/CHANGELOG.md",
+      "!{projectRoot}/README.md",
+      "!{projectRoot}/tsconfig.json",
+      "!{projectRoot}/vitest-extended.ts",
+      "!{projectRoot}/vitest.config.ts"
+    ],
+    "node": [{ "runtime": "node --version" }],
+    "vitest": [
+      "default",
+      "node",
+      "{workspaceRoot}/test-setup.js",
+      { "env": "CI" }
+    ]
+  },
+  "tui": {
+    "autoExit": true
+  }
 }

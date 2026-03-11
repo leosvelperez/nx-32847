@@ -1,0 +1,17 @@
+{
+  "name": "lib-b",
+  "version": "0.0.1",
+  "dependencies": {
+    "lib-a": "*"
+  },
+  "nx": {
+    "targets": {
+      "test": {
+        "command": "echo test passes",
+        "dependsOn": [
+          "^build"
+        ]
+      }
+    }
+  }
+}

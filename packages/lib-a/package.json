@@ -1,0 +1,11 @@
+{
+  "name": "lib-a",
+  "version": "0.0.1",
+  "nx": {
+    "targets": {
+      "build": {
+        "command": "sleep 2 && exit 1"
+      }
+    }
+  }
+}
